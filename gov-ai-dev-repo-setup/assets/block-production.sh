@@ -30,22 +30,22 @@ block() {
   exit 2   # 終了コード 2 で実行を止め、理由を AI に返す
 }
 
-INPUT=$(cat)
-
 if ! command -v jq >/dev/null 2>&1; then
   block "jq が見つからないため、コマンドの内容を確かめられません。jq を導入してから再実行してください。"
 fi
 
-if [ -z "$INPUT" ]; then
-  block "フックへの入力が空のため、コマンドの内容を確かめられません。"
-fi
-
-if ! COMMAND=$(printf '%s' "$INPUT" | jq -r '.tool_input.command // ""' 2>/dev/null); then
+# 入力は 1 件だけ。欠落、型違い、空白のみ、シェル変数に保持できない NUL は拒否する。
+if ! COMMAND=$(jq -ers '
+  select(length == 1) | .[0].tool_input.command
+  | select(type == "string") | select(test("\\S") and (index("\u0000") == null))
+' 2>/dev/null); then
   block "フックへの入力を読み取れないため、コマンドの内容を確かめられません。"
 fi
 
-if printf '%s' "$COMMAND" | grep -Eqi -- "$PATTERN"; then
+if grep -Ei -- "$PATTERN" <<< "$COMMAND" >/dev/null; then
   block "本番環境への接続を含むコマンドは実行できません。人間に確認してください。"
+elif [ "$?" -ne 1 ]; then
+  block "本番環境への接続の判定に失敗したため、実行を止めます。"
 fi
 
 exit 0
