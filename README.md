@@ -22,7 +22,18 @@
 - **Claude Code**：使いたいスキルのフォルダを、プロジェクトの `.claude/skills/` か、個人用の `~/.claude/skills/` に置きます。
 - **Claude アプリ**：スキルのフォルダを zip にまとめ、スキルの管理画面からアップロードします。
 
-「リリース前チェックをして」「AGENTS.md を作って」「AI 利用申請書を作りたい」のように依頼すると、該当するスキルが使われます。
+## 使用例
+
+ふつうの言葉で頼めば、内容に合うスキルが使われます。ガイドブックの名前を言う必要はありません。Claude Code では `/gov-ai-dev-checklist` のようにスキル名で呼び出すこともできます。
+
+| スキル | 頼み方の例 |
+|---|---|
+| `gov-ai-dev-workflow` | 「申請一覧 API に受付日での絞り込みを追加したい。まず影響範囲を調べて。まだ変更はしないで」 |
+| `gov-ai-dev-repo-setup` | 「このリポジトリ用の AGENTS.md を作って。扱う情報は機密性２、使うツールは Claude Code だけ」 |
+| `gov-ai-dev-checklist` | 「来週リリースなので、リリース前チェックをして。カバレッジ目標は分岐 80%」 |
+| `gov-ai-dev-outsourcing-docs` | 「受託者として AI 利用申請書を作りたい。わからない項目は【要確認】で残して」 |
+
+場面ごとの進め方、段階に分けたプロンプト、返ってくる報告の形は [EXAMPLES.md](EXAMPLES.md) にまとめています。
 
 ## 使う前に知っておくこと
 
@@ -37,7 +48,7 @@
 
 「DS-930 AI 駆動開発実践ガイドブック」（デジタル庁）（<https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/d6556305/20261217_resources_standard_guidelines_guideline_01.pdf>）をもとに makinux 作成。
 
-要約・再構成・ひな形の作成といった編集・加工は、makinux が生成 AI（Claude）を用いて行いました。もとの文書には、デジタル庁の[コピーライトポリシー](https://www.digital.go.jp/copyright-policy)にあるとおり「公共データ利用規約（第1.0版）」が適用されています。
+要約・再構成・ひな形の作成といった編集・加工は、生成 AI（Claude）を用いて行いました。もとの文書には、デジタル庁の[コピーライトポリシー](https://www.digital.go.jp/copyright-policy)にあるとおり「公共データ利用規約（第1.0版）」が適用されています。
 
 ## ライセンス
 
