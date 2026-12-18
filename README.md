@@ -17,19 +17,46 @@
 
 ## 使い方
 
-各フォルダが 1 つのスキルです（入口は `SKILL.md`）。
+各フォルダが 1 つのスキルです（入口は `SKILL.md`）。権限設定やフックなど環境に効くファイルを含むので、入れる前に中身を一度読んでください。
 
-- **Claude Code**：使いたいスキルのフォルダを、プロジェクトの `.claude/skills/` か、個人用の `~/.claude/skills/` に置きます。
-- **Claude アプリ**：スキルのフォルダを zip にまとめ、スキルの管理画面からアップロードします。
-- **Codex**：使いたいスキルのフォルダを、個人用の `~/.agents/skills/` か、リポジトリ直下の `.agents/skills/` に置きます。Codex で `/skills` を実行し、一覧に出れば使えます。出ないときは Codex を再起動してください。
+### 頼んで入れる
 
-  ```bash
-  git clone https://github.com/makinux/gov-ai-dev-skills.git
-  mkdir -p ~/.agents/skills
-  cp -r gov-ai-dev-skills/gov-ai-dev-* ~/.agents/skills/
-  ```
+**Codex**：標準で入っている `skill-installer` に頼みます。
 
-  置き場所と確かめ方は、2026 年 12 月 18 日時点の Codex の公式ドキュメントによります。Codex での動作は試していません。`gov-ai-dev-repo-setup` の設定例（`.claude/settings.json`、フック）は Claude Code 向けなので、Codex では考え方と AGENTS.md の部分を使ってください。
+```text
+$skill-installer https://github.com/makinux/gov-ai-dev-skills から、gov-ai-dev- で始まる 4 つのスキルをインストールしてください。
+```
+
+終わったら `/skills` を実行し、4 つが一覧に出れば完了です。出ないときは Codex を再起動してください。
+
+**Claude Code**：取得とコピーを頼みます。途中でコマンド実行の許可を求められます。
+
+```text
+https://github.com/makinux/gov-ai-dev-skills を取得して、gov-ai-dev- で始まる 4 つのフォルダを ~/.claude/skills/ にコピーしてください。
+```
+
+どちらの頼み方も、2026 年 12 月 18 日に利用者の環境で通ることを確かめました。
+
+### 手で入れる
+
+リポジトリを取得し、使いたいスキルのフォルダを次の場所に置きます。
+
+| ツール | 個人用（全プロジェクト） | そのリポジトリだけ |
+|---|---|---|
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| Codex | `~/.agents/skills/` | `.agents/skills/` |
+
+```bash
+git clone https://github.com/makinux/gov-ai-dev-skills.git
+mkdir -p ~/.agents/skills
+cp -r gov-ai-dev-skills/gov-ai-dev-* ~/.agents/skills/   # Claude Code なら ~/.claude/skills/
+```
+
+**Claude アプリ**では、スキルのフォルダを zip にまとめ、スキルの管理画面からアップロードします。
+
+### Codex で使うとき
+
+`gov-ai-dev-repo-setup` の設定例（`.claude/settings.json`、フック）は Claude Code 向けです。Codex では、考え方と AGENTS.md の部分を使ってください。スキルあり・なしの比較試験は Claude でしか行っていません。
 
 ## 使用例
 
