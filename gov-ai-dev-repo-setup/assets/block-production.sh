@@ -42,10 +42,12 @@ if ! COMMAND=$(jq -ers '
   block "フックへの入力を読み取れないため、コマンドの内容を確かめられません。"
 fi
 
-if grep -Ei -- "$PATTERN" <<< "$COMMAND" >/dev/null; then
-  block "本番環境への接続を含むコマンドは実行できません。人間に確認してください。"
-elif [ "$?" -ne 1 ]; then
-  block "本番環境への接続の判定に失敗したため、実行を止めます。"
-fi
+status=0
+grep -Ei -- "$PATTERN" <<< "$COMMAND" >/dev/null || status=$?
+case "$status" in
+  0) block "本番環境への接続を含むコマンドは実行できません。人間に確認してください。" ;;
+  1) ;;
+  *) block "本番環境への接続の判定に失敗したため、実行を止めます。" ;;
+esac
 
 exit 0

@@ -4,15 +4,19 @@
     "defaultMode": "default",
     "disableBypassPermissionsMode": "disable",
     "deny": [
-      "Read(./.env)",
-      "Read(./.env.*)",
-      "Read(./secrets/**)",
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(secrets/**)",
       "Read(~/.aws/**)",
       "Read(~/.ssh/**)",
       "Read(~/.config/gcloud/**)",
       "Read(~/.azure/**)",
       "Read(~/.kube/config)",
       "Read(~/.gnupg/**)",
+      "Edit(.claude/settings.json)",
+      "Edit(.claude/settings.local.json)",
+      "Edit(.claude/hooks/**)",
+      "Edit(.git/hooks/**)",
       "Bash(curl *)",
       "Bash(wget *)",
       "Bash(git push *)",
@@ -36,6 +40,9 @@
       "denyRead": [
         "./.env", "./.env.local", "./secrets",
         "~/.aws", "~/.ssh", "~/.config/gcloud", "~/.azure", "~/.kube/config", "~/.gnupg"
+      ],
+      "denyWrite": [
+        "./.claude/settings.json", "./.claude/settings.local.json", "./.claude/hooks", "./.git/hooks"
       ]
     },
     "network": {

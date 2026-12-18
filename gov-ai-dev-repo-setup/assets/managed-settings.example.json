@@ -1,11 +1,24 @@
 {
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "permissions": {
     "disableBypassPermissionsMode": "disable",
-    "deny": ["Read(~/.aws/**)", "Read(~/.ssh/**)"]
+    "deny": [
+      "Read(~/.aws/**)",
+      "Read(~/.ssh/**)",
+      "Read(~/.config/gcloud/**)",
+      "Read(~/.azure/**)",
+      "Read(~/.kube/config)",
+      "Read(~/.gnupg/**)"
+    ]
   },
   "sandbox": {
     "enabled": true,
     "failIfUnavailable": true,
-    "allowUnsandboxedCommands": false
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "denyRead": [
+        "~/.aws", "~/.ssh", "~/.config/gcloud", "~/.azure", "~/.kube/config", "~/.gnupg"
+      ]
+    }
   }
 }
