@@ -21,10 +21,19 @@
 
 - **Claude Code**：使いたいスキルのフォルダを、プロジェクトの `.claude/skills/` か、個人用の `~/.claude/skills/` に置きます。
 - **Claude アプリ**：スキルのフォルダを zip にまとめ、スキルの管理画面からアップロードします。
+- **Codex**：使いたいスキルのフォルダを、個人用の `~/.agents/skills/` か、リポジトリ直下の `.agents/skills/` に置きます。Codex で `/skills` を実行し、一覧に出れば使えます。出ないときは Codex を再起動してください。
+
+  ```bash
+  git clone https://github.com/makinux/gov-ai-dev-skills.git
+  mkdir -p ~/.agents/skills
+  cp -r gov-ai-dev-skills/gov-ai-dev-* ~/.agents/skills/
+  ```
+
+  置き場所と確かめ方は、2026 年 12 月 18 日時点の Codex の公式ドキュメントによります。Codex での動作は試していません。`gov-ai-dev-repo-setup` の設定例（`.claude/settings.json`、フック）は Claude Code 向けなので、Codex では考え方と AGENTS.md の部分を使ってください。
 
 ## 使用例
 
-ふつうの言葉で頼めば、内容に合うスキルが使われます。ガイドブックの名前を言う必要はありません。Claude Code では `/gov-ai-dev-checklist` のようにスキル名で呼び出すこともできます。
+ふつうの言葉で頼めば、内容に合うスキルが使われます。ガイドブックの名前を言う必要はありません。Claude Code では `/gov-ai-dev-checklist` のようにスキル名で呼び出すこともできます。Codex では `$gov-ai-dev-checklist` のように `$` で指定します。
 
 | スキル | 頼み方の例 |
 |---|---|
