@@ -9,6 +9,10 @@
       "Read(./secrets/**)",
       "Read(~/.aws/**)",
       "Read(~/.ssh/**)",
+      "Read(~/.config/gcloud/**)",
+      "Read(~/.azure/**)",
+      "Read(~/.kube/config)",
+      "Read(~/.gnupg/**)",
       "Bash(curl *)",
       "Bash(wget *)",
       "Bash(git push *)",
@@ -29,7 +33,10 @@
     "failIfUnavailable": true,
     "allowUnsandboxedCommands": false,
     "filesystem": {
-      "denyRead": ["~/.aws", "~/.ssh", "~/.config/gcloud", "~/.azure", "~/.kube/config", "~/.gnupg"]
+      "denyRead": [
+        "./.env", "./.env.local", "./secrets",
+        "~/.aws", "~/.ssh", "~/.config/gcloud", "~/.azure", "~/.kube/config", "~/.gnupg"
+      ]
     },
     "network": {
       "allowedDomains": ["registry.npmjs.org", "pypi.org", "files.pythonhosted.org", "github.com", "api.github.com"]
